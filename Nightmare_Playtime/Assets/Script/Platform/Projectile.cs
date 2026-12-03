@@ -1,42 +1,34 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Experimental.GlobalIllumination;
 
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] private float kecepatan = 15f;
-    [SerializeField] private float umur = 3f;
-    [SerializeField] private Rigidbody2D rb;
-
+    public float kecepatan = 10f;
+    public float umur = 3f;
     private float arah = 1f;
 
     public void SetArah(float dir)
     {
         arah = dir;
-        rb.velocity = new Vector2(arah * kecepatan, 0f);
-
         Vector3 s = transform.localScale;
-        s.x = Mathf.Abs(s.x) * arah;
+        s.x = Mathf.Abs(s.x) * dir;
         transform.localScale = s;
     }
-    private void Start()
+
+    void Start()
     {
         Destroy(gameObject, umur);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Player")) 
-        return;
-
-        Destroy(gameObject);
-
-    }
-
-    // Update is called once per frame
     void Update()
     {
-        
+        transform.Translate(Vector3.right * arah * kecepatan * Time.deltaTime, Space.World);
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player")) return;
+        if (other.isTrigger) return;
+        Debug.Log("Peluru kena: " + other.name);
+        Destroy(gameObject);
     }
 }

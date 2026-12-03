@@ -38,7 +38,7 @@ public class PlayerMovement : MonoBehaviour
         rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y * 0.5f);
     }
 
-    if (Input.GetButtonDown("Fire1"))
+    if (Input.GetKeyDown(KeyCode.E))
         {
             Tembak();
         }
@@ -82,7 +82,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private void ODrawGizmosSelected()
+    private void OnDrawGizmosSelected()
     {
         if (groundCheck == null) return;
         Gizmos.color = Color.green;
