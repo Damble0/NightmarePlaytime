@@ -1,8 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 
 public enum MonsterFase
@@ -15,88 +11,108 @@ public enum MonsterFase
 
 public class Monster1 : MonoBehaviour
 {
-    [Header("Durasi Stage")]//durasi per fase stage untuk monster
-    [SerializeField] private float Stage1Durasi =30f;
-    [SerializeField] private float Stage2Durasi =20f;
-    [SerializeField] private float Stage3minDurasi =30f;
-    [SerializeField] private float Stage3maksDurasi =30f;
+    [Header("Durasi Stage")]
+    [SerializeField] private float stage1Durasi = 30f;
+    [SerializeField] private float stage2Durasi = 20f;
+    [SerializeField] private float stage3MinDurasi = 10f;
+    [SerializeField] private float stage3MaksDurasi = 10f;
 
-    [Header("Stage 3 LampuTerang")]
-    [SerializeField] private float LampuTerang =3f; //jika monster disenterin 3 detik maka hilang
-    
-    [Header("Visual objek monster per stage")]//dibagian ini visual cue untuk monster perstage
+    [Header("Senter")]
+    [SerializeField] private Senter senter;
+    [SerializeField] private float lamaDisenter = 3f;
+
+    [Header("Visual per stage")]
     [SerializeField] private GameObject stage2Visual;
     [SerializeField] private GameObject stage3Visual;
-    [SerializeField] private GameObject JumpscareVisual;
+    [SerializeField] private GameObject jumpscareVisual;
 
-    public MonsterFase StageSekarang {get; private set;}
-    public System.Action KenaJumspcare;
-    public System.Action ResetBalikKeStage1;
+    public MonsterFase StageSekarang { get; private set; }
+    public Action KenaJumpscare;
+    public Action ResetBalikKeStage1;
 
     private float stageTimer;
-    private LightControler Lampu;
-    private float LampuTerangTimer;
-    private bool disenterkan;
+    private float senterTimer;
+    private SpriteRenderer stage3Sprite;
 
-    public void initialize (LightControler lightControler){
-        Lampu = lightControler;
+    private void Start()
+    {
+        stage3Sprite = stage3Visual.GetComponent<SpriteRenderer>();
         EnterStage(MonsterFase.Stage1_Empty);
     }
 
-    public void Configure(float s1, float s2, float s3min, float s3max, float clearDelay){
-        Stage1Durasi = s1;
-        Stage2Durasi = s2;
-        Stage3minDurasi = s3min;
-        Stage3maksDurasi = s3max;
-        LampuTerang = clearDelay;
+    public void Configure(float s1, float s2, float s3min, float s3max, float clearDelay)
+    {
+        stage1Durasi = s1;
+        stage2Durasi = s2;
+        stage3MinDurasi = s3min;
+        stage3MaksDurasi = s3max;
+        lamaDisenter = clearDelay;
     }
 
-    private void update (){
-        if (StageSekarang == MonsterFase.Stage4_Jumpscare)
-        return;
+    private void Update()
+    {
+        if (StageSekarang == MonsterFase.Stage4_Jumpscare) return;
 
-        if (StageSekarang == MonsterFase.Stage3_Close && Lampu != null)
+        // hanya fase 3 yang bisa disenter
+        if (StageSekarang == MonsterFase.Stage3_Close && KenaSenter())
         {
-            if (!disenterkan)
-            {
-                disenterkan = true;
-                LampuTerangTimer = LampuTerang;
-            }
+            senter.Kedip();
+            senterTimer += Time.deltaTime;
 
-            LampuTerangTimer -= Time.deltaTime;
-            
-            if(LampuTerangTimer <= 0f)
-            {
-                ResetBalikKeStage1();
-                return;
-            }
-        }
-        else
-        {
-            disenterkan = false;
+            if (senterTimer >= lamaDisenter) ResetKeStage1();
+            return;   // hitungan jumpscare berhenti selama disenter
         }
 
+        senterTimer = 0f;
         stageTimer -= Time.deltaTime;
-        if(stageTimer <= 0f)
+        if (stageTimer <= 0f) FaseBerikut();
+    }
+
+    private bool KenaSenter()
+    {
+        if (senter == null || !senter.isActiveAndEnabled || !senter.Nyala) return false;
+
+        Bounds area = stage3Sprite.bounds;
+        Vector3 titik = senter.transform.position;
+        titik.z = area.center.z;
+        return area.Contains(titik);
+    }
+
+    private void FaseBerikut()
+    {
+        switch (StageSekarang)
         {
-            FaseBerikut();
+            case MonsterFase.Stage1_Empty: EnterStage(MonsterFase.Stage2_FarAway); break;
+            case MonsterFase.Stage2_FarAway: EnterStage(MonsterFase.Stage3_Close); break;
+            case MonsterFase.Stage3_Close: EnterStage(MonsterFase.Stage4_Jumpscare); break;
         }
     }
 
     private void EnterStage(MonsterFase fase)
     {
         StageSekarang = fase;
+        senterTimer = 0f;
 
+        stage2Visual.SetActive(fase == MonsterFase.Stage2_FarAway);
+        stage3Visual.SetActive(fase == MonsterFase.Stage3_Close);
+        jumpscareVisual.SetActive(fase == MonsterFase.Stage4_Jumpscare);
+
+        switch (fase)
+        {
+            case MonsterFase.Stage1_Empty: stageTimer = stage1Durasi; break;
+            case MonsterFase.Stage2_FarAway: stageTimer = stage2Durasi; break;
+            case MonsterFase.Stage3_Close:
+                stageTimer = UnityEngine.Random.Range(stage3MinDurasi, stage3MaksDurasi);
+                break;
+            case MonsterFase.Stage4_Jumpscare: KenaJumpscare?.Invoke(); break;
+        }
+
+        Debug.Log("Monster masuk " + fase);
     }
 
-    private void FaseBerikut()
+    private void ResetKeStage1()
     {
-        
-    }
-
-      private void ResetToStage1()
-    {
-        ResetBalikKeStage1?.Invoke();
         EnterStage(MonsterFase.Stage1_Empty);
+        ResetBalikKeStage1?.Invoke();
     }
 }
