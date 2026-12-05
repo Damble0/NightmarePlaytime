@@ -1,34 +1,45 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.Burst.CompilerServices;
-using Unity.VisualScripting;
-using UnityEditor.Callbacks;
 using UnityEngine;
 
 public class LightControler : MonoBehaviour
 {
-    [Header("Input")]
-    [SerializeField] private KeyCode tombolSenter = KeyCode.F;
-    [SerializeField] private bool bisaPakaiMouse = true;
+    [SerializeField] private float durasiNyala = 5f;
+    [SerializeField] private float cooldown = 3f;   // set 0 kalau tidak mau jeda
 
-    [Header("Cone Senter")]
-    [SerializeField] private Transform titikSenter;
-    [SerializeField] private float jangkauan = 8f;
-    [SerializeField, Range(5f, 90f)] private float sudutCone = 30f;
-    [SerializeField] private LayerMask penghalang;
+    private SpriteMask mask;
+    private float sisaNyala;
+    private float bisaNyalaLagi;
 
-    [Header("Visual (opsional)")]
-    [SerializeField]private GameObject visualSenter;
-    public bool IsShine{get; private set;}
-    public Vector2 ArahSenter {get; private set; } = Vector2.right;
+    public bool Nyala { get; private set; }
 
-    void Start()
+    private void Awake()
     {
-        
+        mask = GetComponent<SpriteMask>();
+        mask.enabled = false;
     }
 
-    void Update()
+    private void Update()
     {
-        
+        Vector3 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        pos.z = 0f;
+        transform.position = pos;
+
+        if (Input.GetKeyDown(KeyCode.F) && !Nyala && Time.time >= bisaNyalaLagi)
+        {
+            Nyala = true;
+            sisaNyala = durasiNyala;
+        }
+
+        if (Nyala)
+        {
+            sisaNyala -= Time.deltaTime;
+
+            if (sisaNyala <= 0f)
+            {
+                Nyala = false;
+                bisaNyalaLagi = Time.time + cooldown;
+            }
+        }
+
+        mask.enabled = Nyala;
     }
 }

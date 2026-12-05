@@ -2,7 +2,12 @@ using UnityEngine;
 
 public class Enemy1 : EnemyClass
 {
-    protected float horizontalMovement;
+    private Collider2D bodyCollider;
+
+    private void Awake()
+    {
+        bodyCollider = GetComponent<Collider2D>();
+    }
 
     protected override void doBehaviour()
     {
@@ -13,47 +18,31 @@ public class Enemy1 : EnemyClass
             Gravity();
         }
 
-        Move();
-        ChangeDirection();   // cek tepi jurang SEBELUM set velocity, supaya arah langsung terbaru
+        CheckLedge();
 
-        // Kalau berdiri di platform yang bergerak, ikut gerak platformnya (tidak menumpuk tiap frame)
         float platformX = (isOnPlatform && platformRB != null) ? platformRB.velocity.x : 0f;
-
-        rb.velocity = new Vector2(horizontalMovement * moveSpeed + platformX, rb.velocity.y);
+        rb.velocity = new Vector2(direction.x * moveSpeed + platformX, rb.velocity.y);
     }
 
-    protected void Move()
+    private void CheckLedge()
     {
-        horizontalMovement = direction.x;
-    }
+        // Jangan balik arah kalau badan enemy belum napak (misal masih jatuh saat spawn)
+        if (!bodyCollider.IsTouchingLayers(groundLayer)) return;
 
-    private bool IsGrounded()
-    {
-        return Physics2D.OverlapCircle(groundCheckPos.position, 0.2f, groundLayer);
-    }
-    private void ChangeDirection()
-    {
-        // Tidak ada tanah di depan kaki = sudah di tepi jurang
-        bool noGroundAhead = !Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize, 0f, groundLayer);
+        bool groundAhead = Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize, 0f, groundLayer);
 
-        
-
-        if (!IsFalling() && noGroundAhead)
+        if (!groundAhead)
         {
-            direction.x *= -1f;
-            horizontalMovement = direction.x;   // update dulu, karena Flip() membaca nilai ini
-            Flip();                             // sprite + groundCheckPos pindah ke sisi depan yang baru
+            TurnAround();
         }
     }
 
-    protected void Flip()
+    private void TurnAround()
     {
-        if ((isFacingRight && horizontalMovement < 0f) || (!isFacingRight && horizontalMovement > 0f))
-        {
-            isFacingRight = !isFacingRight;
-            Vector3 ls = transform.localScale;
-            ls.x *= -1f;
-            transform.localScale = ls;
-        }
+        direction.x *= -1f;
+
+        Vector3 ls = transform.localScale;
+        ls.x *= -1f;
+        transform.localScale = ls;   // GroundCheck (child) ikut pindah ke sisi depan
     }
 }

@@ -50,7 +50,10 @@ public class EnemyClass : MonoBehaviour
         }
     }
 
-
+    protected virtual void FixedUpdate()
+{
+    doBehaviour();
+}
 
     protected void GroundCheck()
     {

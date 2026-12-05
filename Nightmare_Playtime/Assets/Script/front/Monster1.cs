@@ -55,7 +55,7 @@ public class Monster1 : MonoBehaviour
         if (StageSekarang == MonsterFase.Stage4_Jumpscare)
         return;
 
-        if (StageSekarang == MonsterFase.Stage3_Close && Lampu != null && Lampu.IsShine)
+        if (StageSekarang == MonsterFase.Stage3_Close && Lampu != null)
         {
             if (!disenterkan)
             {
