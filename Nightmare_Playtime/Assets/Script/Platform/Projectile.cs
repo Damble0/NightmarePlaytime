@@ -24,11 +24,14 @@ public class Projectile : MonoBehaviour
         transform.Translate(Vector3.right * arah * kecepatan * Time.deltaTime, Space.World);
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+   void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player")) return;
-        if (other.isTrigger) return;
-        Debug.Log("Peluru kena: " + other.name);
-        Destroy(gameObject);
+    if (other.CompareTag("Player")) return;
+    if (other.isTrigger) return;
+
+    EnemyHealth musuh = other.GetComponentInParent<EnemyHealth>();
+    if (musuh != null) musuh.TerimaDamage(1);
+
+    Destroy(gameObject);
     }
 }

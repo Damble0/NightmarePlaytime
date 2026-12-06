@@ -15,14 +15,15 @@ public class EnemyProjectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        PlayerHealth hp = other.GetComponentInParent<PlayerHealth>();
+        if (hp != null)
         {
-            Debug.Log("Player kena tembak!");   // nanti ganti dengan damage
+            hp.Kena();
             Destroy(gameObject);
+            return;
         }
-        else if ((groundLayer.value & (1 << other.gameObject.layer)) != 0)
-        {
+
+        if ((groundLayer.value & (1 << other.gameObject.layer)) != 0)
             Destroy(gameObject);
-        }
     }
 }

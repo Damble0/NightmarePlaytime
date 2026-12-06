@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2823075891758996776}
   - component: {fileID: 5588883759015736791}
   - component: {fileID: 2366559352515974878}
+  - component: {fileID: 960922437789657937}
   m_Layer: 0
   m_Name: Banaspati (1)
   m_TagString: Enemy
@@ -213,6 +214,19 @@ MonoBehaviour:
   ukuranPeluru: 0.3
   waktuBidik: 3
   cooldownTembak: 5
+--- !u!114 &960922437789657937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294505049295327736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7737ab18bbfca6549a862a4fbbda6221, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  darahMaks: 2
 --- !u!1 &7194315061223767353
 GameObject:
   m_ObjectHideFlags: 0
