@@ -1505,9 +1505,9 @@ GameObject:
   m_Component:
   - component: {fileID: 195247102}
   - component: {fileID: 195247101}
-  - component: {fileID: 195247100}
   - component: {fileID: 195247103}
   - component: {fileID: 195247104}
+  - component: {fileID: 195247105}
   m_Layer: 0
   m_Name: WinCondition
   m_TagString: Untagged
@@ -1515,18 +1515,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &195247100
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195247099}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b670dafe3b7f6344787762ddce0ecad8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!212 &195247101
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1547,7 +1535,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1588,7 +1576,7 @@ Transform:
   m_GameObject: {fileID: 195247099}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 379.67, y: 1.89, z: 0}
+  m_LocalPosition: {x: 379.69, y: 2.1, z: 0}
   m_LocalScale: {x: 0.2585044, y: 0.24190176, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1623,7 +1611,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0.2310071, y: 0.10287809}
@@ -1660,6 +1648,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &195247105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 195247099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64863cf81b9f980478d83ad605b202f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &196843573
 GameObject:
   m_ObjectHideFlags: 0
