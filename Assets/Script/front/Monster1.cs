@@ -26,6 +26,13 @@ public class Monster1 : MonoBehaviour
     [SerializeField] private GameObject stage3Visual;
     [SerializeField] private GameObject jumpscareVisual;
 
+    [Header("SFX")]
+    [SerializeField] private AudioSource sumberSuara;
+    [SerializeField] private AudioClip sfxMasukStage2;   // monster muncul jauh
+    [SerializeField] private AudioClip sfxMasukStage3;   // monster sudah dekat
+    [SerializeField] private AudioClip sfxJumpscare;
+    [SerializeField] private AudioClip sfxHilang;        // monster kabur kena senter
+
     public MonsterFase StageSekarang { get; private set; }
     public Action KenaJumpscare;
     public Action ResetBalikKeStage1;
@@ -99,20 +106,39 @@ public class Monster1 : MonoBehaviour
 
         switch (fase)
         {
-            case MonsterFase.Stage1_Empty: stageTimer = stage1Durasi; break;
-            case MonsterFase.Stage2_FarAway: stageTimer = stage2Durasi; break;
+            case MonsterFase.Stage1_Empty:
+                stageTimer = stage1Durasi;
+                break;
+
+            case MonsterFase.Stage2_FarAway:
+                stageTimer = stage2Durasi;
+                MainkanSfx(sfxMasukStage2);
+                break;
+
             case MonsterFase.Stage3_Close:
                 stageTimer = UnityEngine.Random.Range(stage3MinDurasi, stage3MaksDurasi);
+                MainkanSfx(sfxMasukStage3);
                 break;
-            case MonsterFase.Stage4_Jumpscare: KenaJumpscare?.Invoke(); break;
+
+            case MonsterFase.Stage4_Jumpscare:
+                MainkanSfx(sfxJumpscare);
+                KenaJumpscare?.Invoke();
+                break;
         }
 
         Debug.Log("Monster masuk " + fase);
     }
 
+    private void MainkanSfx(AudioClip clip)
+    {
+        if (sumberSuara != null && clip != null)
+            sumberSuara.PlayOneShot(clip);
+    }
+
     private void ResetKeStage1()
     {
         EnterStage(MonsterFase.Stage1_Empty);
+        MainkanSfx(sfxHilang);
         ResetBalikKeStage1?.Invoke();
     }
 }

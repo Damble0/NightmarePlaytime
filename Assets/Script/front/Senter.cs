@@ -8,6 +8,11 @@ public class Senter : MonoBehaviour
     [SerializeField] private float cooldown = 3f;
     [SerializeField] private float kecepatanKedip = 12f;
 
+    [Header("SFX")]
+    [SerializeField] private AudioSource sumberSuara;
+    [SerializeField] private AudioClip sfxNyala;
+    [SerializeField] private AudioClip sfxMati;
+
     private Light2D lampu;
     private float intensitasAwal;
     private float sisaNyala;
@@ -21,6 +26,8 @@ public class Senter : MonoBehaviour
         lampu = GetComponent<Light2D>();
         intensitasAwal = lampu.intensity;
         lampu.enabled = false;
+
+        if (sumberSuara == null) sumberSuara = GetComponent<AudioSource>();
     }
 
     public void Kedip()
@@ -38,6 +45,7 @@ public class Senter : MonoBehaviour
         {
             Nyala = true;
             sisaNyala = durasiNyala;
+            MainkanSfx(sfxNyala);
         }
 
         if (Nyala)
@@ -48,6 +56,7 @@ public class Senter : MonoBehaviour
             {
                 Nyala = false;
                 bisaNyalaLagi = Time.time + cooldown;
+                MainkanSfx(sfxMati);
             }
         }
 
@@ -56,6 +65,12 @@ public class Senter : MonoBehaviour
         bool kedip = Time.time < kedipSampai &&
                      Mathf.Repeat(Time.time * kecepatanKedip, 1f) < 0.4f;
         lampu.intensity = kedip ? intensitasAwal * 0.2f : intensitasAwal;
+    }
+
+    private void MainkanSfx(AudioClip clip)
+    {
+        if (sumberSuara != null && clip != null)
+            sumberSuara.PlayOneShot(clip);
     }
 
     private void OnDisable()
