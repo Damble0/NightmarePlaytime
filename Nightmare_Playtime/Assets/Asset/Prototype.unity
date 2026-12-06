@@ -137,7 +137,7 @@ GameObject:
   - component: {fileID: 15292431}
   - component: {fileID: 15292430}
   m_Layer: 0
-  m_Name: Enemy2
+  m_Name: Banaspati
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -167,7 +167,7 @@ MonoBehaviour:
   isOnPlatform: 0
   platformRB: {fileID: 0}
   direction: {x: 1, y: 0}
-  jarakDeteksi: 4
+  jarakDeteksi: 4.5
   peluruPrefab: {fileID: 7592814427285945862, guid: 5d1d9f42ec7646241b18ffdda8a09401, type: 3}
   firePoint: {fileID: 896185118}
   ukuranPeluru: 0.3
@@ -226,18 +226,18 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.15106153, y: -1.1657972}
+  m_Offset: {x: 0.03858286, y: -0.24975789}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 20, y: 20}
+    oldSize: {x: 1.97, y: 2.96}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 5.9293613, y: 12.704266}
+  m_Size: {x: 0.7079835, y: 1.5317237}
   m_EdgeRadius: 0
 --- !u!50 &15292433
 Rigidbody2D:
@@ -307,7 +307,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 140d4a5792fbd7740a32b10c8d016fc9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fd16f8e1468a3014492aff2f2970765a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -327,8 +327,8 @@ Transform:
   m_GameObject: {fileID: 15292429}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
-  m_LocalPosition: {x: -71.97, y: 38.86, z: -1}
-  m_LocalScale: {x: 0.13571072, y: 0.12014145, z: 1}
+  m_LocalPosition: {x: -72.4033, y: 38.5766, z: -1}
+  m_LocalScale: {x: 0.78574896, y: 0.5168702, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2042425143}
@@ -1676,7 +1676,7 @@ GameObject:
   - component: {fileID: 799198116}
   - component: {fileID: 799198122}
   m_Layer: 0
-  m_Name: Enemy3
+  m_Name: Leak
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1735,7 +1735,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.15106153, y: -1.1657972}
+  m_Offset: {x: -0.038626194, y: -1.5776658}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -1746,7 +1746,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 5.9293613, y: 12.704266}
+  m_Size: {x: 12.3786, y: 17.963875}
   m_EdgeRadius: 0
 --- !u!50 &799198118
 Rigidbody2D:
@@ -2017,7 +2017,7 @@ GameObject:
   - component: {fileID: 937492126}
   - component: {fileID: 937492131}
   m_Layer: 0
-  m_Name: Enemy1
+  m_Name: Poconh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2605,6 +2605,7 @@ GameObject:
   - component: {fileID: 1283718130}
   - component: {fileID: 1283718129}
   - component: {fileID: 1283718128}
+  - component: {fileID: 1283718133}
   - component: {fileID: 1283718131}
   - component: {fileID: 1283718132}
   m_Layer: 0
@@ -2753,6 +2754,18 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!114 &1283718133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283718127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12e004a50a6e65f4a936cb4cb501f88d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1385629182
 GameObject:
   m_ObjectHideFlags: 0
