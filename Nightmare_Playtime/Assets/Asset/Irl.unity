@@ -967,7 +967,7 @@ MonoBehaviour:
   stage3MinDurasi: 10
   stage3MaksDurasi: 10
   senter: {fileID: 725176375}
-  lamaDisenter: 3
+  lamaDisenter: 1.5
   stage2Visual: {fileID: 740439373}
   stage3Visual: {fileID: 2058251990}
   jumpscareVisual: {fileID: 444514332}
@@ -1315,7 +1315,7 @@ MonoBehaviour:
   stage3MinDurasi: 10
   stage3MaksDurasi: 10
   senter: {fileID: 725176375}
-  lamaDisenter: 3
+  lamaDisenter: 1.5
   stage2Visual: {fileID: 766598451}
   stage3Visual: {fileID: 1821897206}
   jumpscareVisual: {fileID: 444514332}
@@ -1403,7 +1403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   durasiNyala: 7
-  cooldown: 3
+  cooldown: 2
   kecepatanKedip: 12
 --- !u!114 &725176376
 MonoBehaviour:
@@ -2753,7 +2753,7 @@ MonoBehaviour:
   stage3MinDurasi: 10
   stage3MaksDurasi: 10
   senter: {fileID: 725176375}
-  lamaDisenter: 3
+  lamaDisenter: 1.5
   stage2Visual: {fileID: 165855878}
   stage3Visual: {fileID: 3392648}
   jumpscareVisual: {fileID: 444514332}
