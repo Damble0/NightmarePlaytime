@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "NightmarePlaytime.sln"
+    "dotnet.defaultSolution": "DUDE.sln"
 }
