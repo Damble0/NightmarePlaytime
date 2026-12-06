@@ -20,6 +20,11 @@ public class PlayerHealth : MonoBehaviour
         Darah = darahMaks;
     }
 
+    public void KunciMenang()
+{
+    mati = true;
+}
+
     // dipanggil DeathZone, tetap kena walau sedang kebal
     public void Jatuh()
     {

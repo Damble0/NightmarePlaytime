@@ -61,6 +61,11 @@ public class Switcher : MonoBehaviour
     StartCoroutine(Pindah(!SedangMain));
     }
 
+    public void Kunci()
+{
+    terkunci = true;
+}
+
     private IEnumerator Pindah(bool buka)
     {
         sibuk = true;
