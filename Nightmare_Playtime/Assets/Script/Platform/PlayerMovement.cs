@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -14,37 +11,48 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Animasi")]
+    [SerializeField] private Animator anim;
+
     [Header("Serangan")]
     [SerializeField] private GameObject ProjectilePrefab;
     [SerializeField] private Transform firePoint;
-    [SerializeField] private float cooldownTembak = 10f;
+    [SerializeField] private float cooldownTembak = 0.6f;
     private float waktuTembakBerikutnya = 0f;
 
-    // Update is called once per frame
+    private void Awake()
+    {
+        if (anim == null) anim = GetComponentInChildren<Animator>();
+    }
+
     void Update()
-{
-    horizontal = Input.GetAxisRaw("Horizontal");
-
-    if (Input.GetButtonDown("Jump"))
-        Debug.Log("Jump ditekan, grounded: " + IsGrounded());
-
-    if (Input.GetButtonDown("Jump") && IsGrounded())
     {
-        rb.velocity = new Vector2(rb.velocity.x, lompatPower);
-    }
+        horizontal = Input.GetAxisRaw("Horizontal");
+        bool grounded = IsGrounded();
 
-    if (Input.GetButtonUp("Jump") && rb.velocity.y > 0f)
-    {
-        rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y * 0.5f);
-    }
+        if (Input.GetButtonDown("Jump") && grounded)
+        {
+            rb.velocity = new Vector2(rb.velocity.x, lompatPower);
+        }
 
-    if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetButtonUp("Jump") && rb.velocity.y > 0f)
+        {
+            rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y * 0.5f);
+        }
+
+        if (Input.GetKeyDown(KeyCode.E))
         {
             Tembak();
         }
 
-    terbalik();
-}
+        if (anim != null)
+        {
+            anim.SetFloat("Run", Mathf.Abs(horizontal));
+            anim.SetBool("Ditanah", grounded);
+        }
+
+        terbalik();
+    }
 
     private void FixedUpdate()
     {
@@ -53,14 +61,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void Tembak()
     {
-        if (Time.time < waktuTembakBerikutnya)
-        {
-            float sisa  = waktuTembakBerikutnya - Time.time;
-            Debug.Log("Cooldown: " + sisa.ToString("F1") + " detik lagi");
-            return;
-        }
+        if (Time.time < waktuTembakBerikutnya) return;
 
         waktuTembakBerikutnya = Time.time + cooldownTembak;
+
+        if (anim != null) anim.SetTrigger("Nyerang");
 
         GameObject peluru = Instantiate(ProjectilePrefab, firePoint.position, Quaternion.identity);
         peluru.GetComponent<Projectile>().SetArah(liatkanan ? 1f : -1f);

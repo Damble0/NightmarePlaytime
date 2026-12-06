@@ -6,7 +6,7 @@ public class Wincon : MonoBehaviour
 {
     public static Wincon instance;
 
-    [SerializeField] private string sceneMenang = "Good_Ending";
+    [SerializeField] private string sceneMenang = "MainMenu";
     [SerializeField] private string sceneKalah = "MainMenu";
     [SerializeField] private CanvasGroup fadeGroup;
     [SerializeField] private float durasiFade = 1.5f;
