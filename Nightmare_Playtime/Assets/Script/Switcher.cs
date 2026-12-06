@@ -17,6 +17,7 @@ public class Switcher : MonoBehaviour
     [SerializeField] private float posisiTutup = -1100f;
     [SerializeField] private float durasi = 0.3f;
     [SerializeField] private AudioSource suaraSwitch;   // opsional
+    [SerializeField] private KeyCode tombolKamera = KeyCode.Q;
 
     [Header("Dimatikan saat main")]
     [SerializeField] private Behaviour[] scriptKamar;    // KameraKantor
@@ -49,13 +50,15 @@ public class Switcher : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Tab)) Berubah();
+    if (Input.GetKeyDown(tombolKamera)) Berubah();
     }
 
     public void Berubah()
     {
-        if (sibuk || terkunci) return;
-        StartCoroutine(Pindah(!SedangMain));
+    if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+
+    if (sibuk || terkunci) return;
+    StartCoroutine(Pindah(!SedangMain));
     }
 
     private IEnumerator Pindah(bool buka)
