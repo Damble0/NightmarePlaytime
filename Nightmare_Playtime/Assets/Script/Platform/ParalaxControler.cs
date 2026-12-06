@@ -1,64 +1,61 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(100)]   // jalan setelah kamera selesai mengikuti player
 public class ParalaxControler : MonoBehaviour
 {
-    Transform cam;
-    Vector3 camStartPos;
-    float distance;
-
-    GameObject[] Paralax;
-    Material[] objek;
-    float[] backspeed;
-    float PalingJauh;
+    [SerializeField] private Camera kameraLevel;
 
     [Range(0.01f, 0.1f)]
     public float KecepatanParalax = 0.05f;
 
+    private Transform cam;
+    private Vector3 camStartPos;
+    private GameObject[] lapisan;
+    private Material[] objek;
+    private float[] backspeed;
+    private float palingJauh;
+
     void Start()
     {
-        cam = Camera.main.transform;
+        cam = kameraLevel.transform;
         camStartPos = cam.position;
 
         int backCount = transform.childCount;
+        lapisan = new GameObject[backCount];
         objek = new Material[backCount];
-        Paralax = new GameObject[backCount];
-        backspeed = new float[backCount];   // <-- ini yang kurang
+        backspeed = new float[backCount];
 
         for (int i = 0; i < backCount; i++)
         {
-            Paralax[i] = transform.GetChild(i).gameObject;
-            objek[i] = Paralax[i].GetComponent<Renderer>().material;
+            lapisan[i] = transform.GetChild(i).gameObject;
+            objek[i] = lapisan[i].GetComponent<Renderer>().material;
         }
-        backspeedkalkulasi(backCount);
+
+        HitungKecepatan();
     }
 
-    void backspeedkalkulasi(int backCount)
+    private void HitungKecepatan()
     {
-        for (int i = 0; i < backCount; i++)
-        {
-            float jarak = Paralax[i].transform.position.z - cam.position.z;
-            if (jarak > PalingJauh)
-            {
-                PalingJauh = jarak;
-            }
-        }
+        foreach (var l in lapisan)
+            palingJauh = Mathf.Max(palingJauh, l.transform.position.z - cam.position.z);
 
-        for (int i = 0; i < backCount; i++)
+        for (int i = 0; i < lapisan.Length; i++)
         {
-            float jarak = Paralax[i].transform.position.z - cam.position.z;
-            backspeed[i] = 1 - jarak / PalingJauh;
+            float jarak = lapisan[i].transform.position.z - cam.position.z;
+            // +1 supaya lapisan paling jauh tetap bergerak sedikit
+            backspeed[i] = 1f - jarak / (palingJauh + 1f);
         }
     }
 
-    private void LateUpdate()
+    void LateUpdate()
     {
-        distance = cam.position.x - camStartPos.x;
-        transform.position = new Vector3(cam.position.x, transform.position.y, 0);
+        float distance = cam.position.x - camStartPos.x;
+        transform.position = new Vector3(cam.position.x, transform.position.y, transform.position.z);
 
-        for (int i = 0; i < Paralax.Length; i++)
+        for (int i = 0; i < lapisan.Length; i++)
         {
             float speed = backspeed[i] * KecepatanParalax;
-            objek[i].SetTextureOffset("_MainTex", new Vector2(distance, 0) * speed);
+            objek[i].SetTextureOffset("_MainTex", new Vector2(distance * speed, 0f));
         }
     }
 }
