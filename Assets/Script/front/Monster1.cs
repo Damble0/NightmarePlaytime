@@ -13,9 +13,11 @@ public class Monster1 : MonoBehaviour
 {
     [Header("Durasi Stage")]
     [SerializeField] private float stage1Durasi = 30f;
-    [SerializeField] private float stage2Durasi = 20f;
+    [SerializeField] private float stage2Durasi = 10f;
+    [SerializeField] private float stage2Maks = 15f;
     [SerializeField] private float stage3MinDurasi = 10f;
     [SerializeField] private float stage3MaksDurasi = 10f;
+    
 
     [Header("Senter")]
     [SerializeField] private Senter senter;
@@ -111,7 +113,7 @@ public class Monster1 : MonoBehaviour
                 break;
 
             case MonsterFase.Stage2_FarAway:
-                stageTimer = stage2Durasi;
+                stageTimer = UnityEngine.Random.Range(stage2Durasi, stage2Maks);
                 MainkanSfx(sfxMasukStage2);
                 break;
 
@@ -133,6 +135,12 @@ public class Monster1 : MonoBehaviour
     {
         if (sumberSuara != null && clip != null)
             sumberSuara.PlayOneShot(clip);
+    }
+
+    // dipanggil untuk skript PengaturMonster untuk mengatur kapan monster ini muncul
+    public void AturJedaStage1(float detik)
+    {
+    if (StageSekarang == MonsterFase.Stage1_Empty) stageTimer = detik;
     }
 
     private void ResetKeStage1()
