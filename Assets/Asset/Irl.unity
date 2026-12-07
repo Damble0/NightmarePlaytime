@@ -1227,7 +1227,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &444514333
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1242,11 +1242,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1109712047}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 14, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 119, y: -1071}
-  m_SizeDelta: {x: 2354.7546, y: 1780.5947}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1593, y: -254}
+  m_SizeDelta: {x: 13850.47, y: 2306.6733}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &444514334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1483,10 +1483,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24d94a311b1baa149a76a109c05efb94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stage1Durasi: 20
-  stage2Durasi: 15
-  stage3MinDurasi: 5
-  stage3MaksDurasi: 10
+  stage1Durasi: 1
+  stage2Durasi: 1
+  stage3MinDurasi: 1
+  stage3MaksDurasi: 1
   senter: {fileID: 725176375}
   lamaDisenter: 2
   stage2Visual: {fileID: 766598451}
@@ -3059,8 +3059,8 @@ Transform:
   m_GameObject: {fileID: 1138811235}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28.279, y: 39.453, z: 0}
-  m_LocalScale: {x: 1.9883248, y: 1.5174507, z: 1}
+  m_LocalPosition: {x: -28.279, y: 40.703, z: 0}
+  m_LocalScale: {x: 1.9883248, y: 1.6910471, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1920307235}
@@ -3819,8 +3819,8 @@ Transform:
   m_GameObject: {fileID: 1676938345}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0.0278, z: -1}
-  m_LocalScale: {x: 1.0395505, y: 0.9793532, z: 1}
+  m_LocalPosition: {x: -0.02, y: 0.03, z: -1}
+  m_LocalScale: {x: 1.0395505, y: 1.1256685, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1138811237}
