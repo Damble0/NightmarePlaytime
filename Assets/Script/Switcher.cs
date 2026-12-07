@@ -19,6 +19,10 @@ public class Switcher : MonoBehaviour
     [SerializeField] private AudioSource suaraSwitch;   // opsional
     [SerializeField] private KeyCode tombolKamera = KeyCode.Q;
 
+    [Header("BGM")]
+    [SerializeField] private AudioSource bgmIrl;        // main terus di kamar
+    [SerializeField] private AudioSource bgmGameboy;    // hanya main saat Gameboy terbuka
+
     [Header("Dimatikan saat main")]
     [SerializeField] private Behaviour[] scriptKamar;    // KameraKantor
     [SerializeField] private GameObject[] objekKamar;    // Senter
@@ -43,6 +47,8 @@ public class Switcher : MonoBehaviour
         foreach (var m in monster) m.KenaJumpscare += TutupPaksa;
         panelGameboy.gameObject.SetActive(false);
 
+        if (bgmGameboy != null) bgmGameboy.Stop();
+
         yield return Muat();
         AturLevel(false);
         sibuk = false;
@@ -50,27 +56,23 @@ public class Switcher : MonoBehaviour
 
     private void Update()
     {
-    if (Input.GetKeyDown(tombolKamera)) Berubah();
+        if (Input.GetKeyDown(tombolKamera)) Berubah();
     }
 
     public void Berubah()
     {
-    if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
-    if (sibuk || terkunci) return;
-    StartCoroutine(Pindah(!SedangMain));
+        if (sibuk || terkunci) return;
+        StartCoroutine(Pindah(!SedangMain));
     }
-
-    public void Kunci()
-{
-    terkunci = true;
-}
 
     private IEnumerator Pindah(bool buka)
     {
         sibuk = true;
         SedangMain = buka;
         if (suaraSwitch != null) suaraSwitch.Play();
+        AturBgm(buka);
 
         if (buka)
         {
@@ -135,11 +137,29 @@ public class Switcher : MonoBehaviour
         foreach (var o in objekKamar) o.SetActive(aktif);
     }
 
+    // gameboy = true  -> BGM Gameboy main, BGM Irl di-pause
+    // gameboy = false -> BGM Gameboy berhenti, BGM Irl lanjut
+    private void AturBgm(bool gameboy)
+    {
+        if (bgmGameboy != null)
+        {
+            if (gameboy) bgmGameboy.Play();
+            else bgmGameboy.Stop();
+        }
+
+        if (bgmIrl != null)
+        {
+            if (gameboy) bgmIrl.Pause();
+            else bgmIrl.UnPause();
+        }
+    }
+
     public void TutupPaksa()   // dipanggil saat jumpscare
     {
         terkunci = true;
         StopAllCoroutines();
         SedangMain = false;
+        AturBgm(false);
         AturLevel(false);
         panelGameboy.gameObject.SetActive(false);
     }

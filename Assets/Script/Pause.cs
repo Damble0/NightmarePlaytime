@@ -1,10 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-<<<<<<< HEAD
-=======
 using UnityEngine.SceneManagement;
->>>>>>> origin/fixed
 using UnityEngine.UI;
 
 public class Pause : MonoBehaviour
@@ -14,22 +11,16 @@ public class Pause : MonoBehaviour
     [Header("UI")]
     public bool isPaused;
     public Button resume;
-<<<<<<< HEAD
-=======
     public Button mainMenu;
     public Slider volumeSlider;   // slider "Audio" (yang atas)
 
     [Header("Scene")]
     [SerializeField] private string namaSceneMainMenu = "MainMenu";
->>>>>>> origin/fixed
 
     void Start()
     {
         pause.SetActive(false);
         resume.onClick.AddListener(resumee);
-<<<<<<< HEAD
-    }
-=======
 
         if (mainMenu != null)
             mainMenu.onClick.AddListener(KeMainMenu);
@@ -43,7 +34,6 @@ public class Pause : MonoBehaviour
         }
     }
 
->>>>>>> origin/fixed
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -65,20 +55,12 @@ public class Pause : MonoBehaviour
         Time.timeScale = 0f;
         isPaused = true;
     }
-<<<<<<< HEAD
-    
-=======
-
->>>>>>> origin/fixed
     public void resumee()
     {
         pause.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
     }
-<<<<<<< HEAD
-}
-=======
 
     public void KeMainMenu()
     {
@@ -93,4 +75,3 @@ public class Pause : MonoBehaviour
         PlayerPrefs.SetFloat("volume", v);
     }
 }
->>>>>>> origin/fixed

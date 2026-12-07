@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private float groundRadius = 0.2f;
 
     [Header("Animasi")]
     [SerializeField] private Animator anim;
@@ -33,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetButtonDown("Jump") && grounded)
         {
             rb.velocity = new Vector2(rb.velocity.x, lompatPower);
+            grounded = false;   // langsung dianggap di udara, animasi Jump mulai bersih
         }
 
         if (Input.GetButtonUp("Jump") && rb.velocity.y > 0f)
@@ -73,7 +75,10 @@ public class PlayerMovement : MonoBehaviour
 
     private bool IsGrounded()
     {
-        return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        // saat masih naik, jangan dianggap di tanah (mencegah Ditanah berkedip)
+        if (rb.velocity.y > 0.1f) return false;
+
+        return Physics2D.OverlapCircle(groundCheck.position, groundRadius, groundLayer);
     }
 
     private void terbalik()
@@ -91,6 +96,6 @@ public class PlayerMovement : MonoBehaviour
     {
         if (groundCheck == null) return;
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(groundCheck.position, 0.2f);
+        Gizmos.DrawWireSphere(groundCheck.position, groundRadius);
     }
 }
