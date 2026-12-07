@@ -1244,7 +1244,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 14, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1525.2, y: -1325.2}
+  m_AnchoredPosition: {x: 1593, y: -254}
   m_SizeDelta: {x: 13850.47, y: 2306.6733}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &444514334
@@ -1483,10 +1483,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24d94a311b1baa149a76a109c05efb94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stage1Durasi: 20
-  stage2Durasi: 15
-  stage3MinDurasi: 5
-  stage3MaksDurasi: 10
+  stage1Durasi: 1
+  stage2Durasi: 1
+  stage3MinDurasi: 1
+  stage3MaksDurasi: 1
   senter: {fileID: 725176375}
   lamaDisenter: 2
   stage2Visual: {fileID: 766598451}
