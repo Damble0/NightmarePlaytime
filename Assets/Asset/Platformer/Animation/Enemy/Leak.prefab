@@ -256,5 +256,5 @@ MonoBehaviour:
   jarakDeteksi: 13
   waktuAncang: 0.5
   kecepatanDash: 20
-  durasiDash: 2
+  durasiDash: 3
   cooldownDash: 5

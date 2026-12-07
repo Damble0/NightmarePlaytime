@@ -6,7 +6,7 @@ public class Kamera : MonoBehaviour
     [SerializeField] private float kecepatan = 10f;
 
     [Range(0.05f, 0.5f)]
-    [SerializeField] private float areaTepi = 0.25f;   // 25% sisi kiri dan kanan layar
+    [SerializeField] private float areaTepi = 0.25f;   // 25% sisi kiri dan kanan layar untuk kanan kiri
 
     private Camera cam;
 

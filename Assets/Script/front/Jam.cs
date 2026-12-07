@@ -7,7 +7,7 @@ public class Jam : MonoBehaviour
 {
     [SerializeField] private TMP_Text teksWaktu;
     [SerializeField] private GameObject jumpscare;
-    [SerializeField] private AudioSource suaraJumpscare;   // boleh dikosongkan
+    [SerializeField] private AudioSource suaraJumpscare;   // boleh dikosongkan karena dipake di script lain
     [SerializeField] private float durasiMenit = 7f;
     [SerializeField] private float lamaJumpscare = 3f;
 

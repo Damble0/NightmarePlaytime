@@ -9,7 +9,7 @@ public class FinishZone : MonoBehaviour
         if (selesai) return;
 
         PlayerMovement gerak = other.GetComponentInParent<PlayerMovement>();
-        if (gerak == null) return;   // bukan player
+        if (gerak == null) return;   // bukan player cik ini buat ngecek apakah player mendekat 
         selesai = true;
 
         gerak.enabled = false;
