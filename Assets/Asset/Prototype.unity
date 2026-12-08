@@ -17661,6 +17661,10 @@ MonoBehaviour:
   darahMaks: 3
   titikRespawn: {fileID: 0}
   kebalSetelahKena: 2
+  goyangKenaKekuatan: 0.25
+  goyangKenaDurasi: 0.18
+  goyangJatuhKekuatan: 0.35
+  goyangJatuhDurasi: 0.28
 --- !u!95 &1171380383
 Animator:
   serializedVersion: 5
@@ -18358,6 +18362,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   kecepatan: 10
   umur: 1000000
+  goyangKekuatan: 0.12
+  goyangDurasi: 0.12
 --- !u!61 &1224189313
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -32198,8 +32204,12 @@ PrefabInstance:
       value: Banaspati (1)
       objectReference: {fileID: 0}
     - target: {fileID: 3481458431569987162, guid: 9187b105ed847ce4fa88c25da2f9de55, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.93654823
+      objectReference: {fileID: 0}
+    - target: {fileID: 3481458431569987162, guid: 9187b105ed847ce4fa88c25da2f9de55, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -324.03
+      value: -324.1814
       objectReference: {fileID: 0}
     - target: {fileID: 3481458431569987162, guid: 9187b105ed847ce4fa88c25da2f9de55, type: 3}
       propertyPath: m_LocalPosition.y

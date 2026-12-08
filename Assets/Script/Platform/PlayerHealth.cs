@@ -3,8 +3,14 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private int darahMaks = 3;
-    [SerializeField] private Transform titikRespawn;       // kosong = pakai posisi awal player
+    [SerializeField] private Transform titikRespawn;
     [SerializeField] private float kebalSetelahKena = 1f;
+
+    [Header("Juice")]
+    [SerializeField] private float goyangKenaKekuatan = 0.25f;
+    [SerializeField] private float goyangKenaDurasi = 0.18f;
+    [SerializeField] private float goyangJatuhKekuatan = 0.35f;
+    [SerializeField] private float goyangJatuhDurasi = 0.28f;
 
     private Rigidbody2D rb;
     private Vector3 posisiAwal;
@@ -21,16 +27,17 @@ public class PlayerHealth : MonoBehaviour
     }
 
     public void KunciMenang()
-{
-    mati = true;
-}
+    {
+        mati = true;
+    }
 
-    // dipanggil DeathZone, tetap kena walau sedang kebal
     public void Jatuh()
     {
         if (mati) return;
 
         Darah--;
+        CameraFollow.Goyang(goyangJatuhKekuatan, goyangJatuhDurasi);
+
         if (Darah <= 0) { Mati(); return; }
 
         rb.velocity = Vector2.zero;
@@ -38,12 +45,13 @@ public class PlayerHealth : MonoBehaviour
         kebalSampai = Time.time + kebalSetelahKena;
     }
 
-    // dipanggil musuh dan peluru, tanpa teleport
     public void Kena()
     {
         if (mati || Time.time < kebalSampai) return;
 
         Darah--;
+        CameraFollow.Goyang(goyangKenaKekuatan, goyangKenaDurasi);
+
         kebalSampai = Time.time + kebalSetelahKena;
         if (Darah <= 0) Mati();
     }
@@ -59,8 +67,8 @@ public class PlayerHealth : MonoBehaviour
         Switcher.UlangLevel();
     }
 
-    private void OnCollisionEnter2D(Collision2D col)
+    private void OnCollisionEnter2D(Collision2D obj)
     {
-        if (col.gameObject.CompareTag("Enemy")) Kena();
+        if (obj.gameObject.CompareTag("Enemy")) Kena();
     }
 }
