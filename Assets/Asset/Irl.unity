@@ -2207,7 +2207,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: dea418828dff8704382fc3c32878e167, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.682
+  m_Volume: 0.45
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -2785,7 +2785,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b670dafe3b7f6344787762ddce0ecad8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneMenang: MainMenu
+  sceneMenang: Good_Ending
   sceneKalah: MainMenu
   fadeGroup: {fileID: 1287112308}
   durasiFade: 1.5
@@ -3463,7 +3463,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1287112307
 RectTransform:
   m_ObjectHideFlags: 0
