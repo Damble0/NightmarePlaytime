@@ -6,6 +6,10 @@ public class Projectile : MonoBehaviour
     public float umur = 3f;
     private float arah = 1f;
 
+    [Header("Juice")]
+    [SerializeField] private float goyangKekuatan = 0.12f;
+    [SerializeField] private float goyangDurasi = 0.12f;
+
     public void SetArah(float dir)
     {
         arah = dir;
@@ -24,14 +28,18 @@ public class Projectile : MonoBehaviour
         transform.Translate(Vector3.right * arah * kecepatan * Time.deltaTime, Space.World);
     }
 
-   void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
-    if (other.CompareTag("Player")) return;
-    if (other.isTrigger) return;
+        if (other.CompareTag("Player")) return;
+        if (other.isTrigger) return;
 
-    EnemyHealth musuh = other.GetComponentInParent<EnemyHealth>();
-    if (musuh != null) musuh.TerimaDamage(1);
+        EnemyHealth musuh = other.GetComponentInParent<EnemyHealth>();
+        if (musuh != null)
+        {
+            musuh.TerimaDamage(1);
+            CameraFollow.Goyang(goyangKekuatan, goyangDurasi);
+        }
 
-    Destroy(gameObject);
+        Destroy(gameObject);
     }
 }
