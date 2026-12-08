@@ -6,9 +6,17 @@ public class Projectile : MonoBehaviour
     public float umur = 3f;
     private float arah = 1f;
 
+    [Header("Ukuran")]
+    [SerializeField] private float ukuran = 0.5f; // 1 = ukuran asli, 0.5 = setengah
+
     [Header("Juice")]
     [SerializeField] private float goyangKekuatan = 0.12f;
     [SerializeField] private float goyangDurasi = 0.12f;
+
+    void Awake()
+    {
+        transform.localScale *= ukuran;
+    }
 
     public void SetArah(float dir)
     {

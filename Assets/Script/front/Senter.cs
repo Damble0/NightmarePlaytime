@@ -1,12 +1,21 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.Rendering.Universal;
 
 [RequireComponent(typeof(Light2D))]
 public class Senter : MonoBehaviour
 {
-    [SerializeField] private float durasiNyala = 5f;
-    [SerializeField] private float cooldown = 3f;
+    [Header("Baterai")]
+    [SerializeField] private float durasiNyala = 5f;       // detik bar turun dari penuh ke kosong
+    [SerializeField] private float waktuIsiUlang = 3f;     // detik bar terisi dari kosong ke penuh
     [SerializeField] private float kecepatanKedip = 12f;
+
+    [Header("Visual (UI)")]
+    [SerializeField] private Slider bar;
+    [SerializeField] private Image isiBar;                 // gambar "Fill" di dalam slider
+    [SerializeField] private Color warnaPenuh = new Color(1f, 0.9f, 0.4f);
+    [SerializeField] private Color warnaHabis = new Color(1f, 0.2f, 0.2f);
+    [SerializeField] private Color warnaIsiUlang = new Color(0.5f, 0.5f, 0.5f);
 
     [Header("SFX")]
     [SerializeField] private AudioSource sumberSuara;
@@ -28,6 +37,14 @@ public class Senter : MonoBehaviour
         lampu.enabled = false;
 
         if (sumberSuara == null) sumberSuara = GetComponent<AudioSource>();
+
+        if (bar != null)
+        {
+            bar.minValue = 0f;
+            bar.maxValue = 1f;
+            bar.value = 1f;
+            bar.interactable = false;
+        }
     }
 
     public void Kedip()
@@ -55,7 +72,7 @@ public class Senter : MonoBehaviour
             if (sisaNyala <= 0f)
             {
                 Nyala = false;
-                bisaNyalaLagi = Time.time + cooldown;
+                bisaNyalaLagi = Time.time + waktuIsiUlang;
                 MainkanSfx(sfxMati);
             }
         }
@@ -65,6 +82,31 @@ public class Senter : MonoBehaviour
         bool kedip = Time.time < kedipSampai &&
                      Mathf.Repeat(Time.time * kecepatanKedip, 1f) < 0.4f;
         lampu.intensity = kedip ? intensitasAwal * 0.2f : intensitasAwal;
+
+        PerbaruiBar();
+    }
+
+    private void PerbaruiBar()
+    {
+        if (bar == null) return;
+
+        float nilai = 1f;
+        bool mengisi = false;
+
+        if (Nyala)
+        {
+            nilai = sisaNyala / durasiNyala;
+        }
+        else if (Time.time < bisaNyalaLagi)
+        {
+            nilai = 1f - (bisaNyalaLagi - Time.time) / waktuIsiUlang;
+            mengisi = true;
+        }
+
+        bar.value = Mathf.Clamp01(nilai);
+
+        if (isiBar != null)
+            isiBar.color = mengisi ? warnaIsiUlang : Color.Lerp(warnaHabis, warnaPenuh, bar.value);
     }
 
     private void MainkanSfx(AudioClip clip)
@@ -75,6 +117,11 @@ public class Senter : MonoBehaviour
 
     private void OnDisable()
     {
-        Nyala = false;
+        // saat gameboy dibuka, senter mati dan baterai mulai terisi (bukan langsung penuh)
+        if (Nyala)
+        {
+            Nyala = false;
+            bisaNyalaLagi = Time.time + waktuIsiUlang;
+        }
     }
 }
